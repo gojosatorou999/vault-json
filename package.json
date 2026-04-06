@@ -1,15 +1,21 @@
 {
-  "name": "2",
+  "name": "vault-json",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "A high-performance JSON storage service with persistent file-level storage and unique ID-based retrieval.",
+  "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": [
+    "json-storage",
+    "vault",
+    "persistent-storage",
+    "express",
+    "api"
+  ],
+  "author": "gojosatorou999",
+  "license": "MIT",
   "type": "commonjs",
   "dependencies": {
     "body-parser": "^2.2.2",
