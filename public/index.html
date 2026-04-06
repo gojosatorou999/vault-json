@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VaultJSON - Modern JSON Storage</title>
+    <meta name="description" content="Securely store and retrieve arbitrary JSON data with unique IDs. Fast, simple, and sleek.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/3309/3309991.png" type="image/png">
+</head>
+<body>
+
+    <div class="container">
+        <header class="animate-in">
+            <h1>VaultJSON</h1>
+            <p class="subtitle">Efficient, minimal, and persistent JSON storage.</p>
+        </header>
+
+        <section class="glass-card animate-in delay-1">
+            <h2 class="section-title">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                Store Your JSON
+            </h2>
+            <div class="editor-container">
+                <textarea id="json-input" placeholder='{
+  "name": "Project X",
+  "version": "1.0.0",
+  "status": "ready"
+}'></textarea>
+            </div>
+            <div class="button-group">
+                <button id="store-btn" class="btn-primary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                    Store Data
+                </button>
+                <button id="clear-btn" class="btn-secondary">Clear</button>
+            </div>
+            <div id="storage-id-result" style="margin-top: 1.5rem; display: none;">
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 0.5rem;">Your Unique ID:</p>
+                <div style="display: flex; gap: 0.5rem; background: rgba(0,0,0,0.2); padding: 0.75rem; border-radius: 8px;">
+                    <code id="display-id" style="flex:1; color: var(--accent);"></code>
+                    <button id="copy-id-btn" style="padding: 0 0.5rem; font-size: 0.7rem; background: transparent; border: 1px solid var(--accent); color: var(--accent);">Copy</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card animate-in delay-2">
+            <h2 class="section-title">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 13 12 18 17 13"/><polyline points="7 6 12 11 17 6"/></svg>
+                Retrieve JSON
+            </h2>
+            <div class="retrieve-form">
+                <input type="text" id="retrieve-id-input" placeholder="Enter Unique ID (UUID)">
+                <button id="retrieve-btn" class="btn-primary">Retrieve</button>
+            </div>
+            <div id="result-display" class="result-area" style="display: none;"></div>
+        </section>
+    </div>
+
+    <!-- Toast UI -->
+    <div id="toast">
+        <span id="toast-icon">✓</span>
+        <span id="toast-message">Copied to clipboard!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
